@@ -1,0 +1,1493 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>XoperoImageUtilsLib</name>
+    </assembly>
+    <members>
+        <member name="T:XoperoUtilsLib.Common.Execute">
+            <summary>
+            Reprezentuje zestaw metod do bezpiecznego wykonanie funkcji.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Execute.ExecuteVoidDelegate">
+            <summary>
+            Delegate wykonania funkcji.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Execute.ExecuteVoidWithDisposeDelegate`1">
+            <summary>
+            Delegat wykonania funkcji.
+            </summary>
+            <typeparam name="D">Typ rozszerzający: IDisposable.</typeparam>
+            <param name="disposable">Obiekt do pracy z delegatem.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Execute.ExecuteWithDisposeDelegate`2">
+            <summary>
+            Delegat wykonania funkcji.
+            </summary>
+            <typeparam name="T">Zwracany typ.</typeparam>
+            <typeparam name="D">Typ rozszerzający: IDisposable.</typeparam>
+            <param name="disposable">Obiekt do pracy z delegatem.</param>
+            <returns>Obiekt wykonania funkcji.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Execute.ExecuteDelegate`1">
+            <summary>
+            Delegat wykonania funkcji.
+            </summary>
+            <typeparam name="T">Zwracany typ.</typeparam>
+            <returns>Obiekt wykonania funkcji.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Execute.ExecuteCheckTryAgainDelegate">
+            <summary>
+            Delegat sprawdzenia warunku.
+            </summary>
+            <param name="exception">Wyjątek do sprawdzenia.</param>
+            <param name="tryNumber">Ilośćpowtórzeń.</param>
+            <returns>[true] jeśli wykonać funkcję jeszcze raz.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.DisposeOnException``2(``1,XoperoUtilsLib.Common.Execute.ExecuteWithDisposeDelegate{``0,``1})">
+            <summary>
+            Wykonuje funkcję a w razie wyjątku zwalnia przekazany jej obiekt.
+            </summary>
+            <typeparam name="T">Zwracany typ.</typeparam>
+            <typeparam name="D">Typ rozszerzający: IDisposable.</typeparam>
+            <param name="disposable">Obiekt do pracy z delegatem.</param>
+            <param name="funct">Delegat do wykonania.</param>
+            <returns>Obiekt wykonania funkcji.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.DisposeOnException``1(``0,XoperoUtilsLib.Common.Execute.ExecuteVoidWithDisposeDelegate{``0})">
+            <summary>
+            Wykonuje funkcję a w razie wyjątku zwalnia przekazany jej obiekt.
+            </summary>
+            <typeparam name="D">Typ rozszerzający: IDisposable.</typeparam>
+            <param name="disposable">Obiekt do pracy z delegatem.</param>
+            <param name="funct">Delegat do wykonania.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.All(XoperoUtilsLib.Common.Execute.ExecuteVoidDelegate[])">
+            <summary>
+            Wykonuje wszystkie funkcje po kolei pomimo rzucenia wyjątku. Pierwszy wychwycony wyjatek jest rzucany na końcu po wykonaniu wszystkich funkcji.
+            </summary>
+            <param name="executes">Delegat do wykonania.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.DisposeAll(System.IDisposable[])">
+            <summary>
+            Zwalnia wszystkie podane zasoby pomimo rzucenia wyjątku. Pierwszy wychwycony wyjatek jest rzucany po wykonaniu wszystkich fubkcji.
+            </summary>
+            <param name="disposables">Obiekty do wyczyszczenia.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.Loop``1(XoperoUtilsLib.Common.Execute.ExecuteDelegate{``0},XoperoUtilsLib.Common.Execute.ExecuteCheckTryAgainDelegate,System.Int32,System.Int32)">
+            <summary>
+            Wykonuje funkcję w pętli.
+            </summary>
+            <typeparam name="T">Zwracany typ.</typeparam>
+            <param name="funct">Funkcja do wykoanania.</param>
+            <param name="tryAgainFunct">Funkcja sprawdzająca czy wykonać jeszcze raz.</param>
+            <param name="tries">Liczba prób.</param>
+            <param name="timeout">Przerwa między kolejnymi próbami.</param>
+            <returns></returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.Using``1(``0,XoperoUtilsLib.Common.Execute.ExecuteVoidWithDisposeDelegate{``0},System.Boolean)">
+            <summary>
+            Przeprowadza operacje na obiekcie i zwalnia zasoby.
+            </summary>
+            <typeparam name="D">Typ rozszerzający: IDisposable.</typeparam>
+            <param name="disposable">Obiekt do pracy z delegatem.</param>
+            <param name="funct">Delegate do wykonania.</param>
+            <param name="checkNull">[true] jeśli sprawdzać czy obiekt IDisposable jest równy null.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.MaxWait``1(System.Int32,XoperoUtilsLib.Common.Execute.ExecuteDelegate{``0})">
+            <summary>
+            Wykonuje funkcję.
+            </summary>
+            <typeparam name="T">Typ zwracanej wartości.</typeparam>
+            <param name="msTimeout">Maksymalny czas na wykonanie funkcji.</param>
+            <param name="funct">Delegat do wykonania.</param>
+            <returns>Obiekt wykonania funkcji.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Execute.MaxWait(System.Int32,XoperoUtilsLib.Common.Execute.ExecuteVoidDelegate)">
+            <summary>
+            Wykonuje funkcję.
+            </summary>
+            <param name="msTimeout">Maksymalny czas na wykonanie funkcji.</param>
+            <param name="funct">Delegat do wykonania.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Common.Guard">
+            <summary>
+            Reprezentuje ochronę kodu.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Guard.IsTrue(System.Boolean,System.String,System.Int32)">
+            <summary>
+            Sprawdza czy warunek jest spełniony.
+            </summary>
+            <param name="condition">Warunek.</param>
+            <param name="filePath"><see cref="T:System.Runtime.CompilerServices.CallerFilePathAttribute"/></param>
+            <param name="lineNumber"><see cref="T:System.Runtime.CompilerServices.CallerLineNumberAttribute"/></param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Guard.IsTrue``1(System.Boolean,System.String,System.Int32)">
+            <summary>
+            Sprawdza czy warunek jest spełniony.
+            </summary>
+            <typeparam name="T">Typ wyjątku (jeśli warunek nie jest spełniony).</typeparam>
+            <param name="condition">Warunek.</param>
+            <param name="filePath"><see cref="T:System.Runtime.CompilerServices.CallerFilePathAttribute"/></param>
+            <param name="lineNumber"><see cref="T:System.Runtime.CompilerServices.CallerLineNumberAttribute"/></param>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Guard.IsNotNull``1(``0,System.String,System.Int32)">
+            <summary>
+            Sprawdza czy wartość jest różna od [null].
+            </summary>
+            <typeparam name="T">Typ wartości.</typeparam>
+            <param name="value">Wartość.</param>
+            <param name="filePath"><see cref="T:System.Runtime.CompilerServices.CallerFilePathAttribute"/></param>
+            <param name="lineNumber"><see cref="T:System.Runtime.CompilerServices.CallerLineNumberAttribute"/></param>
+            <returns>Wartość.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Guard.IsNotEmpty(System.String,System.String,System.Int32)">
+            <summary>
+            Sprawdza czy wartość nie jest pusta.
+            </summary>
+            <param name="value">Wartość.</param>
+            <param name="filePath"><see cref="T:System.Runtime.CompilerServices.CallerFilePathAttribute"/></param>
+            <param name="lineNumber"><see cref="T:System.Runtime.CompilerServices.CallerLineNumberAttribute"/></param>
+            <returns>Wartość.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Common.Guard.IsNotEmpty(System.Byte[],System.String,System.Int32)">
+            <summary>
+            Sprawdza czy wartość nie jest pusta.
+            </summary>
+            <param name="value">Wartość.</param>
+            <param name="filePath"><see cref="T:System.Runtime.CompilerServices.CallerFilePathAttribute"/></param>
+            <param name="lineNumber"><see cref="T:System.Runtime.CompilerServices.CallerLineNumberAttribute"/></param>
+            <returns>Wartość.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Listener.AProgressListener">
+            <summary>
+            Reprezentuje klasę postępu.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Listener.AProgressListener.#ctor(System.Int64)">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="size">Rozmiar danych.</param>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.AProgressListener.Size">
+            <summary>
+            Rozmiar danych.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.AProgressListener.Transferred">
+            <summary>
+            Ilość przetransportowanych danych.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.AProgressListener.Percent">
+            <summary>
+            Procent przetransportowanych danych.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Listener.AProgressListener.Updated(System.Int64,System.Int64,System.Byte)">
+            <summary>
+            Informuje o postępie.
+            </summary>
+            <param name="transferred">Liczba przetransportowanych danych.</param>
+            <param name="size">Rozmiar danych.</param>
+            <param name="percent">Procent przetransportowanych danych.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Listener.ATimeProgressListener">
+            <summary>
+            Reprezentuje klasę postępu z odświeżaniem czasowym.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Listener.ATimeProgressListener.#ctor(System.Int64,System.Int64)">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="size">Rozmiar danych.</param>
+            <param name="interval">Odstęp czasu między odświeżeniami w milisekundach.</param>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.ATimeProgressListener.Interval">
+            <summary>
+            Interwał odświeżania.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Listener.ATimeProgressListener.UpdatedTime(System.Int64,System.Int64,System.Byte)">
+            <summary>
+            Informuje o postępie w okreslonym odstępie czasu.
+            </summary>
+            <param name="transferred">Liczba przetransportowanych danych.</param>
+            <param name="size">Rozmiar danych.</param>
+            <param name="percent">Procent przetransportowanych danych.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Listener.ATimeProgressListener.Updated(System.Int64,System.Int64,System.Byte)">
+            <summary>
+            Informuje o postępie.
+            </summary>
+            <param name="transferred">Liczba przetransportowanych danych.</param>
+            <param name="size">Rozmiar danych.</param>
+            <param name="percent">Procent przetransportowanych danych.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Listener.IProgressListener">
+            <summary>
+            Reprezentuje podstawowy interfejs postępu.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.IProgressListener.Size">
+            <summary>
+            Rozmiar danych.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.Listener.IProgressListener.Transferred">
+            <summary>
+            Ilość przetransferowanych danych.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.ParentStream">
+            <summary>
+            Reprezentuje strumień posiadający strumień podrzędny.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.Dispose(System.Boolean)">
+            <summary>
+            Zwalnia zasoby.
+            </summary>
+            <param name="disposing">[true] jeśli wywołana przez metodę bezparametrową.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.#ctor(System.IO.Stream,System.Boolean,System.Action)">
+            <summary>
+            Tworzy nową instancje klasy <see cref="T:XoperoUtilsLib.IO.ParentStream"/>.
+            </summary>
+            <param name="stream">Strumień podrzędny</param>
+            <param name="leaveInnerStreamOpen">Wartość [true] jeśli strumień źródłowy powinien 
+            pozostać otwarty po wywołaniu metody <see cref="M:System.IO.Stream.Close"/>.</param>
+            <param name="disposeAction">[null] lub dodatkowa akcja do wykonania przy zwalnianiu zasobów.</param>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.CanRead">
+            <summary>
+            Właściwość zwraca wartość [true].
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.CanWrite">
+            <summary>
+            Właściwość zwraca wartość [true].
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.DisposeChild">
+            <summary>
+            Wartość [true] jeśli zwolnić zasoby dla obiektu dziecka.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:XoperoUtilsLib.IO.ParentStream.LeaveInnerStreamOpen" -->
+        <member name="P:XoperoUtilsLib.IO.ParentStream.CanSeek">
+            <summary>
+            Wartość [true] jeśli strumień podrzędny obsługuje przeszukiwanie.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.Length">
+            <summary>
+            Rozmiar strumienia podrzędnego.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.Position">
+            <summary>
+            Zwraca lub ustawia pozycję w strumieniu podrzędnym.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ParentStream.BaseStream">
+            <summary>
+            Zwraca strumień podrzędny.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.Seek(System.Int64,System.IO.SeekOrigin)">
+            <summary>
+            Duplikuje funkcjonalność metody <see cref="M:System.IO.Stream.Seek(System.Int64,System.IO.SeekOrigin)"/>.
+            </summary>
+            <param name="offset">Duplikuje funkcjonalność metody <see cref="M:System.IO.Stream.Seek(System.Int64,System.IO.SeekOrigin)"/>.</param>
+            <param name="origin">Duplikuje funkcjonalność metody <see cref="M:System.IO.Stream.Seek(System.Int64,System.IO.SeekOrigin)"/>.</param>
+            <returns>Duplikuje funkcjonalność metody <see cref="M:System.IO.Stream.Seek(System.Int64,System.IO.SeekOrigin)"/>.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.SetLength(System.Int64)">
+            <summary>
+            Ustawia rozmiar strumienia podrzędnego.
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.Read(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Odczytuje dane ze strumienia podrzędnego.
+            </summary>
+            <param name="buffer">Bufor danych.</param>
+            <param name="offset">Początek bufora.</param>
+            <param name="count">Rozmiar danych do zapisania w buforze.</param>
+            <returns>Rozmiar danych zapisanych do bufora.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ParentStream.Write(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Zapisuje dane do strumienia podrzędnego.
+            </summary>
+            <param name="buffer">Bufor z danymi.</param>
+            <param name="offset">Przesuniecie w buforze.</param>
+            <param name="count">Ilość bajtów do zapisania.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Mode">
+            <summary>
+            Reprezentuje typ postępu strumienia.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.IO.Mode.Read">
+            <summary>
+            Odczyt.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.IO.Mode.Write">
+            <summary>
+            Zapis.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.ProgressStream">
+            <summary>
+            Reprezentuje strumień z postępem.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.#ctor(System.IO.Stream,XoperoUtilsLib.IO.Listener.IProgressListener,XoperoUtilsLib.IO.Mode)">
+            <summary>
+            Tworzy nową isntancję klasy.
+            </summary>
+            <param name="stream">Strumień.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <param name="mode">Typ postępu.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.Dispose(System.Boolean)">
+            <summary>
+            <see cref="M:System.IO.Stream.Dispose(System.Boolean)"/>
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ProgressStream.CanRead">
+            <summary>
+            <see cref="P:System.IO.Stream.CanRead"/>
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ProgressStream.CanSeek">
+            <summary>
+            <see cref="P:System.IO.Stream.CanSeek"/>
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ProgressStream.CanWrite">
+            <summary>
+            <see cref="P:System.IO.Stream.CanWrite"/>
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ProgressStream.Length">
+            <summary>
+            <see cref="P:System.IO.Stream.Length"/>
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.ProgressStream.Position">
+            <summary>
+            <see cref="P:System.IO.Stream.Position"/>
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.Flush">
+            <summary>
+            <see cref="M:System.IO.Stream.Flush"/>
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.Read(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            <see cref="M:System.IO.Stream.Read(System.Byte[],System.Int32,System.Int32)"/>
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.Seek(System.Int64,System.IO.SeekOrigin)">
+            <summary>
+            <see cref="M:System.IO.Stream.Seek(System.Int64,System.IO.SeekOrigin)"/>
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.SetLength(System.Int64)">
+            <summary>
+            <see cref="M:System.IO.Stream.SetLength(System.Int64)"/>
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.ProgressStream.Write(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            <see cref="M:System.IO.Stream.Write(System.Byte[],System.Int32,System.Int32)"/>
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.SnapStream">
+            <summary>
+            Reprezentuje strumień migawki.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.SnapStream.#ctor(System.IO.Stream,System.IO.Stream,System.Boolean,System.Int32,System.Action)">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="reader">Strumień do odczytu.</param>
+            <param name="writer">Strumień do zapisu.</param>
+            <param name="leaveInnerStreamOpen">Wartość [true] jeśli strumień źródłowy powinien 
+            pozostać otwarty po wywołaniu metody <see cref="M:System.IO.Stream.Close"/></param>
+            <param name="blockSize">Rozmiar bloku.</param>
+            <param name="disposeAction">[null] lub dodatkowa akcja do wykonania przy zwalnianiu zasobów.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.SnapStream.Read(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Odczytuje dane ze strumienia podrzędnego.
+            </summary>
+            <param name="buffer">Bufor danych.</param>
+            <param name="offset">Początek bufora.</param>
+            <param name="count">Rozmiar danych do zapisania w buforze.</param>
+            <returns>Rozmiar danych zapisanych do bufora.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.SnapStream.Write(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Zapisuje dane do strumienia podrzędnego.
+            </summary>
+            <param name="buffer">Bufor z danymi.</param>
+            <param name="offset">Przesuniecie w buforze.</param>
+            <param name="count">Ilość bajtów do zapisania.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Tools.FileManager">
+            <summary>
+            Reprezentuje podstawowe operacje na plikach i strumieniach.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.CheckImageExtension(System.String)">
+            <summary>
+            Sprawdza czy plik obrazu dysku jest wspierany.
+            </summary>
+            <param name="ext">Rozszerzenie pliku obrazu dysku.</param>
+            <returns>[true] jeśli plik obrazu jest wspierany.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.GetRawStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych RAW ze strumienia obrazu.
+            </summary>
+            <param name="content">Strumień obrazu.</param>
+            <returns>Strumień danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.OpenRawStream(System.String,System.IO.FileMode,System.IO.FileAccess)">
+            <summary>
+            Otwiera strumień danych RAW ze strumienia obrazu.
+            </summary>
+            <param name="path">Ścieżka do danych obrazu.</param>
+            <param name="mode">Tryb otwarcia.</param>
+            <param name="access">Tryb dostępu.</param>
+            <returns>Strumień danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.OpenNtfsFileSystem(System.IO.Stream,System.Int64,System.Int64)">
+            <summary>
+            Otwiera system plików NTFS ze strumienia danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <param name="offset">Przesunięcie partycji NTFS.</param>
+            <param name="length">Rozmiar partycji NTFS.</param>
+            <returns></returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.OpenFileFromNtfs(DiscUtils.Ntfs.NtfsFileSystem,System.String,System.IO.FileMode,System.IO.FileAccess)">
+            <summary>
+            Otwiera plik z partycji NTFS.
+            </summary>
+            <param name="ntfs">System plików NTFS.</param>
+            <param name="path">Ścieżka do pliku.</param>
+            <param name="mode">Tryb otwarcia.</param>
+            <param name="access">Tryb dostępu.</param>
+            <returns>Strumień pliku z partycji NTFS.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.GetPathWithExtension(System.String,System.String)">
+            <summary>
+            Zwraca ścieżkę z nowym rozszerzeniem.
+            </summary>
+            <param name="path">Ścieżka do pliku.</param>
+            <param name="ext">Nowe rozszerzenie pliku.</param>
+            <returns>Ścieżka z nowym rozszerzeniem.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.ChangePathExtension(System.String,System.String)">
+            <summary>
+            Zmienia rozszerzenie pliku.
+            </summary>
+            <param name="path">Ścieżka do pliku.</param>
+            <param name="ext">Nowe rozszerzenie pliku.</param>
+            <returns>Ścieżka z nowym rozszerzeniem.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.FileManager.MovePath(System.String,System.String)">
+            <summary>
+            Przenosi ścieżkę.
+            </summary>
+            <param name="path">Ścieżka do pliku.</param>
+            <param name="newPath">Nowa ścieżka do pliku.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.Tools.StreamTool">
+            <summary>
+            Reprezentuje narzędzie operacji na strumieniach.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.IO.Tools.StreamTool.DEFAULT_BUFFER_SIZE">
+            <summary>
+            Domyślny rozmiar bufora uzywany przez klasę.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.StreamTool.ReadBlock(System.IO.Stream,System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Odczytuje blok danych.
+            </summary>
+            <param name="stream">Strumień do odczytu.</param>
+            <param name="data">Tablica do zapisu danych.</param>
+            <param name="offset">Przesunięcie w tablicy.</param>
+            <param name="count">Ilość bajtów do odczytu.</param>
+            <returns>Ilość odczytanych bajtów.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.StreamTool.ReadAndWrite(System.IO.Stream,System.Int64,System.Byte[],System.IO.Stream)">
+            <summary>
+            Kopiuje dane z jednego strumienia do drugiego.
+            </summary>
+            <param name="reader">Strumień do odczytu.</param>
+            <param name="bytesToRead">[-1] lub ilość bajtów do odczytu.</param>
+            <param name="buffer">Bufor tymczasowy.</param>
+            <param name="writer">Strumień do zapisu.</param>
+            <returns>Całkowita ilość przekopiowanych bajtów.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.Tools.StreamTool.ReadAndMove(System.IO.Stream,System.Int32)">
+            <summary>
+            Przesuwa dane w strumieniu.
+            </summary>
+            <param name="reader">Strumień do odczytu.</param>
+            <param name="bytesToMove">Ilość bajtów do przesunięcia.</param>
+            <returns>Całkowita ilość przeniesionych bajtów.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.IO.TransformationStream">
+            <summary>
+            Reprezentuje strumień transformujący dane.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.TransformationStream.#ctor">
+            <summary>
+            Tworzy nową instancję klasy <see cref="T:XoperoUtilsLib.IO.TransformationStream"/>.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.TransformationStream.Flush">
+            <summary>
+            Metoda nie wykonuje żadnych czynności.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.TransformationStream.Seek(System.Int64,System.IO.SeekOrigin)">
+            <summary>
+            Metoda nie jest obsługiwana. Powoduje wywołanie wyjątku
+            <see cref="T:System.NotImplementedException"/>.
+            </summary>
+            <param name="offset">[Brak informacji]</param>
+            <param name="origin">[Brak informacji]</param>
+            <returns>[Brak informacji]</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.IO.TransformationStream.SetLength(System.Int64)">
+            <summary>
+            Metoda nie jest obsługiwana. Powoduje wywołanie wyjątku
+            <see cref="T:System.NotImplementedException"/>.
+            </summary>
+            <param name="value">[Brak informacji]</param>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.TransformationStream.CanSeek">
+            <summary>
+            Wartość [false]. Strumień nie obsługuje przeszukiwania.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.TransformationStream.Position">
+            <summary>
+            Właściwość nie jest obsługiwana. Odczyt lub zapis powoduje wywołanie wyjątku
+            <see cref="T:System.NotImplementedException"/>.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.IO.TransformationStream.Length">
+            <summary>
+            Właściwość nie jest obsługiwana. Odczyt powoduje wywołanie wyjątku
+            <see cref="T:System.NotImplementedException"/>.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.ISCSI.ISCSISimpleServer">
+            <summary>
+            Reprezentuje prosty serwer iSCSI.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_IP">
+            <summary>
+            Domyslny adres serwera.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_PORT">
+            <summary>
+            Domyślny numer portu.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_IQN">
+            <summary>
+            Domyślny IQN.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.#ctor(System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            Tworzy nową instancję klasy.
+            </summary>
+            <param name="address">Adres serwera. Domyslny: <see cref="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_IP"/></param>
+            <param name="port">Port serwera. Domyślny: <see cref="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_PORT"/></param>
+            <param name="iqn">IQN. Domyślny: <see cref="F:XoperoUtilsLib.ISCSI.ISCSISimpleServer.DEFAULT_IQN"/></param>
+            <param name="startNumber">Początek numeracji. Domyślny: 1.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.Dispose">
+            <summary>
+            Zwalnia zasoby.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.AddDiskStream(System.IO.Stream,System.Int32)">
+            <summary>
+            Dodaje strumień dysku do serwera.
+            </summary>
+            <param name="stream">Strumień dysku.</param>
+            <param name="sectorSize">Rozmiar sektora.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.ClearDisksStreams">
+            <summary>
+            Czyści strumienie dyskowe.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.Start">
+            <summary>
+            Startuje serwer.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.ISCSISimpleServer.Stop">
+            <summary>
+            Zatrzymuje serwer.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.ISCSI.StreamDisk">
+            <summary>
+            Reprezentuje zasób strumieniowy dysku.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.StreamDisk.#ctor(System.IO.Stream,System.Int32,System.Boolean)">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="stream">Strumień.</param>
+            <param name="sectorSize">Rozmiar sektora.</param>
+            <param name="leaveInnerStreamOpen">Wartość [true] jeśli strumień źródłowy powinien 
+            pozostać otwarty po wywołaniu metody <see cref="M:System.IO.Stream.Close"/>.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.StreamDisk.Dispose">
+            <summary>
+            Zwalnia zasoby.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.ISCSI.StreamDisk.BytesPerSector">
+            <summary>
+            Ilość bajtów na sektor.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.ISCSI.StreamDisk.Size">
+            <summary>
+            Rozmiar strumienia.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.ISCSI.StreamDisk.IsReadOnly">
+            <summary>
+            [true] jesli tylko do odczytu.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.StreamDisk.ReadSectors(System.Int64,System.Int32)">
+            <summary>
+            Czyta sektory ze strumienia.
+            </summary>
+            <param name="sectorIndex">Indeks sektora.</param>
+            <param name="sectorCount">Ilość sektorów.</param>
+            <returns>Odczytane dane.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.ISCSI.StreamDisk.WriteSectors(System.Int64,System.Byte[])">
+            <summary>
+            Zapisuje dane do strumienia.
+            </summary>
+            <param name="sectorIndex">Indeks sektora.</param>
+            <param name="data">Dane do zapisania.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Raw.Tools.Converter">
+            <summary>
+            Reprezentuje konwerter obrazów.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertRawToVhd(System.String,System.String,System.Boolean,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane RAW do VHD.
+            </summary>
+            <param name="rawPath">Ścieżka do danych RAW.</param>
+            <param name="vhdPath">[null] lub ściezka do danych VHD</param>
+            <param name="inPlace">[true] jeśli konwertować na tym samym pliku.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ścieżka do danych VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertVhdToRaw(System.String,System.String,System.Boolean,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane VHD do RAW.
+            </summary>
+            <param name="vhdPath">Ścieżka do danych VHD.</param>
+            <param name="rawPath">[null] lub ścieżka do danych RAW.</param>
+            <param name="inPlace">[true] jeśli konwertować na tym samym pliku.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ściezka do danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertRawToVhdx(System.String,System.String,System.Boolean,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane RAW do VHDX.
+            </summary>
+            <param name="rawPath">Ścieżka do danych RAW.</param>
+            <param name="vhdxPath">[null] lub ściezka do danych VHDX</param>
+            <param name="inPlace">[true] jeśli konwertować na tym samym pliku.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ściezka do danych VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertVhdxToRaw(System.String,System.String,System.Boolean,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane VHDX do RAW.
+            </summary>
+            <param name="vhdxPath">Ścieżka do danych VHDX.</param>
+            <param name="rawPath">[null] lub ścieżka do danych RAW.</param>
+            <param name="inPlace">[true] jeśli konwertować na tym samym pliku.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ściezka do danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertVhdToVhdx(System.String,System.String,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane VHD do VHDX.
+            </summary>
+            <param name="vhdPath">Ściezka do danych VHD.</param>
+            <param name="vhdxPath">[null] lub ścieżka do danych VHDX.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ścieżka do danych VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.ConvertVhdxToVhd(System.String,System.String,XoperoUtilsLib.IO.Listener.IProgressListener)">
+            <summary>
+            Konwertuje dane VHDX do VHD.
+            </summary>
+            <param name="vhdxPath">Ściezka do danych VHDX.</param>
+            <param name="vhdPath">[null] lub ścieżka do danych VHD.</param>
+            <param name="listener">Interfejs postępu.</param>
+            <returns>Ścieżka do danych VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.Converter.CreateVmdkDescription(System.String,System.String,System.String)">
+            <summary>
+            Tworzy plik opisu VMDK dla danych obrazu.
+            </summary>
+            <param name="imagePath">Ściezka do obrazu.</param>
+            <param name="vmdkPath">[null] lub ścieżka do danych opisu VMDK.</param>
+            <param name="diskAdapterType">[null] lub typ adaptera dysku.</param>
+            <returns>Ścieżka do pliku opisu VMDK.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Raw.Tools.RawTool">
+            <summary>
+            Reprezentuje klasę pomocniczą dla formatu RAW.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Raw.Tools.RawTool.FOOTER_SIZE">
+            <summary>
+            Rozmiar stopki VHD.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.IsVhdFooterValid(System.Byte[],System.Exception@)">
+            <summary>
+            Sprawdza czy stopka VHD jest poprawna.
+            </summary>
+            <param name="footer">Bajty zawierające stopkę VHD.</param>
+            <param name="exception">[null] lub wyjatek podczas wykonywania.</param>
+            <returns>[true] jesli stopka VHD jest poprawna.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.IsVhdxHeaderValid(System.Byte[],System.Exception@)">
+            <summary>
+            Sprawdza czy nagłówek VHDX jest poprawny.
+            </summary>
+            <param name="header">Bajty zawierające nagłówek VHDX.</param>
+            <param name="exception">[null] lub wyjatek podczas wykonywania.</param>
+            <returns>[true] jeśli nagłówek VHDX jest poprawny.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdFooter(System.IO.Stream)">
+            <summary>
+            Zwraca stopke VHD ze strumienia RAW.
+            </summary>
+            <param name="content">Strumień RAW.</param>
+            <returns>Stopka VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdxHeader(System.IO.Stream)">
+            <summary>
+            Zwraca nagłówek VHDX ze strumienia RAW.
+            </summary>
+            <param name="content">Strumień RAW.</param>
+            <returns>Nagłówek VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetRawSizeFromVhdFooter(System.Byte[])">
+            <summary>
+            Zwraca rozmiar danych RAW ze stopki VHD.
+            </summary>
+            <param name="footer">Stopka VHD.</param>
+            <returns>Rozmiar danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetRawSizeFromVhdxHeader(System.Byte[],System.Int64@)">
+            <summary>
+            Zwraca rozmiar danych RAW z nagłówka VHDX.
+            </summary>
+            <param name="header">Nagłówek VHDX.</param>
+            <param name="rawOffset">Przesunięcie dabych RAW.</param>
+            <returns>Rozmiar danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVmdkDescription(System.String,System.Int64,System.Int64,System.String)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą opis VMDK dla danych RAW.
+            </summary>
+            <param name="contentName">Nazwa danych RAW do jakiej się będzie odnosić opis VMDK.</param>
+            <param name="contentSize">Rozmiar danych RAW w bajtach.</param>
+            <param name="contentOffset">Przesunięcie danych RAW w bajtach.</param>
+            <param name="diskAdapterType">Rodzaj adaptera dysku.</param>
+            <returns>Tablica bajtów zawierająca opis VMDK.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVmdkDescriptionForRaw(System.IO.Stream,System.String,System.String)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą opis VMDK dla danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <param name="contentName">Nazwa danych RAW do jakiej się będzie odnosić opis VMDK.</param>
+            <param name="diskAdapterType">Rodzaj adaptera dysku.</param>
+            <returns>Tablica bajtów zawierająca opis VMDK.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVmdkDescriptionForVhd(System.IO.Stream,System.String,System.String)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą opis VMDK dla danych VHD.
+            </summary>
+            <param name="content">Strumień danych VHD.</param>
+            <param name="contentName">Nazwa danych VHD do jakiej się będzie odnosić opis VMDK.</param>
+            <param name="diskAdapterType">Rodzaj adaptera dysku.</param>
+            <returns>Tablica bajtów zawierająca opis VMDK.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVmdkDescriptionForVhdx(System.IO.Stream,System.String,System.String)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą opis VMDK dla danych VHDX.
+            </summary>
+            <param name="content">Strumień danych VHDX.</param>
+            <param name="contentName">Nazwa danych VHDX do jakiej się będzie odnosić opis VMDK.</param>
+            <param name="diskAdapterType">Rodzaj adaptera dysku.</param>
+            <returns>Tablica bajtów zawierająca opis VMDK.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVhdFooter(System.Int64,System.Int64@)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą stopkę VHD dla danych RAW.
+            </summary>
+            <param name="contentSize">Rozmiar danych RAW w bajtach.</param>
+            <param name="appendToContent">Ilość bajtów, które muszą zostać dodane do danych RAW.</param>
+            <returns>Tablica bajtów zawierająca stopkę VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVhdxHeader(System.Int64,System.Int64@)">
+            <summary>
+            Zwraca tablicę bajtów zawierającą nagłówek VHDX dla danych RAW.
+            </summary>
+            <param name="contentSize">Rozmiar danych RAW w bajtach.</param>
+            <param name="appendToContent">Ilość bajtów, które muszą zostać dodane do danych RAW.</param>
+            <returns>Tablica zawierająca nagłówek VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdSizeFromRaw(System.IO.Stream)">
+            <summary>
+            Zwraca rozmiar danych VHD z danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <returns>Rozmiar danych VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdxSizeFromRaw(System.IO.Stream)">
+            <summary>
+            Zwraca rozmiar danych VHDX z danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <returns>Rozmiar danych VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych VHD.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <returns>Strumień danych VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdxStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych VHDX.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <returns>Strumień danych VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetFromVhdStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych RAW.
+            </summary>
+            <param name="content">Strumień danych VHD.</param>
+            <returns>Strumień danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetFromVhdxStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych RAW.
+            </summary>
+            <param name="content">Strumień danych VHDX.</param>
+            <returns>Strumień danych RAW.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdStreamFromVhdxStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych VHD ze strumienia danych VHDX.
+            </summary>
+            <param name="content">Strumień danych VHDX.</param>
+            <returns>Strumień danych VHD.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.GetVhdxStreamFromVhdStream(System.IO.Stream)">
+            <summary>
+            Zwraca strumień danych VHDX ze strumienia danych VHD.
+            </summary>
+            <param name="content">Strumień danych VHD.</param>
+            <returns>Strumień danych VHDX.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.ConvertToVhdStream(System.IO.Stream)">
+            <summary>
+            Konwertuje strumień danych RAW na strumień danych VHD.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.ConvertToVhdxStream(System.IO.Stream)">
+            <summary>
+            Konwertuje strumień danych RAW na strumień danych VHDX.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.ConvertFromVhdStream(System.IO.Stream)">
+            <summary>
+            Konwertuje strumień danych VHD na strumień danych RAW.
+            </summary>
+            <param name="content">Strumień danych VHD.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVhdStream(System.IO.Stream,System.IO.Stream)">
+            <summary>
+            Tworzy strumień danych VHD ze strumienia danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <param name="vhdContent">Strumień danych VHD.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateVhdxStream(System.IO.Stream,System.IO.Stream)">
+            <summary>
+            Tworzy strumień danych VHDX ze strumienia danych RAW.
+            </summary>
+            <param name="content">Strumień danych RAW.</param>
+            <param name="vhdxContent">Strumień danych VHDX.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateFromVhdStream(System.IO.Stream,System.IO.Stream)">
+            <summary>
+            Tworzy strumień danych RAW ze strumienia danych VHD.
+            </summary>
+            <param name="vhdContent">Strumień danych VHD.</param>
+            <param name="content">Strumień danych RAW.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.CreateFromVhdxStream(System.IO.Stream,System.IO.Stream)">
+            <summary>
+            Tworzy strumień danych RAW ze strumienia danych VHDX.
+            </summary>
+            <param name="vhdxContent">Strumień danych VHDX.</param>
+            <param name="content">Strumień danych RAW.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Raw.Tools.RawTool.EditRegistry(System.IO.Stream,System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            Edytuje wpisy rejestru dla strumienia dysku.
+            </summary>
+            <param name="content">Strumień dysku.</param>
+            <param name="regPath">Ścieżka pliku rejestru.</param>
+            <param name="keys">Klucze rejestru.</param>
+            <returns>Słownik wyników dla kluczy rejestru.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.DefaultBoot.Finder">
+            <summary>
+            Klasa do wyszukiwania gałęzi w rejestrze.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.DefaultBoot.Finder.FindDefaultRegistryNamespaces(System.IO.Stream)">
+            <summary>
+            Wyszukuje wszystkie gałęzie ControlSet00x w rejestrze.
+            </summary>
+            <param name="registryContent">Strumień zawierający dane rejestru.</param>
+            <returns>Lista gałęzi ControlSet00x</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.DefaultBoot.RegistryControlSetExtend">
+            <summary>
+            Klasa do rozszerzania listy kluczy rejestru o dodatkowe z zakresu controlset00x.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.DefaultBoot.RegistryControlSetExtend.GetExtendedKeysList(System.IO.Stream,System.Collections.Generic.List{XoperoUtilsLib.Registry.RegistryKeyValue})">
+            <summary>
+            Pobiera listę kluczy rejestru rozszerzoną o kopię zapasową controlset.
+            </summary>
+            <param name="regContent"> Strumień pliku rejestru. </param>
+            <param name="regKeys"> Obiekt z nowym formatem kluczy rejestru. </param>
+            <returns></returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.DefaultBoot.RegistryControlSetExtend.GetExtendedKeysList(System.Collections.Generic.List{System.String},System.Collections.Generic.List{XoperoUtilsLib.Registry.RegistryKeyValue})">
+            <summary>
+            Pobiera listę kluczy rejestru rozszerzoną o kopię zapasową controlset.
+            </summary>
+            <param name="prefixesList">Lista prefiksów controlset</param>
+            <param name="regKeys">Lista kluczy rejestru</param>
+            <returns></returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.DefaultBoot.RegistryControlSetExtend.ChangePrefix(System.String,System.String)">
+            <summary>
+            Metoda pomocnicza zwracająca prefiks controlset00x.
+            </summary>
+            <param name="regKeyName"> Ścieżka klucza rejestru. </param>
+            <param name="regKeyNamePrefix"> Prefiks dodawany dla podanego klucza rejestru. </param>
+            <returns></returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.FlowController">
+            <summary>
+            Reprezentuje klasę pomocniczą do edycji rejestru.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.FlowController.EditRegistryKeysForDisk(System.IO.Stream,System.String,System.Collections.Generic.IEnumerable{XoperoUtilsLib.Registry.RegistryKeyValue})">
+            <summary>
+            Edytuje klucze rejestru.
+            </summary>
+            <param name="rawDiskStream">Strumień dysku.</param>
+            <param name="registryPath">Ścieżka do pliku rejestru wewnątrz obrazu.</param>
+            <param name="regKeys">Lista kluczy rejestru do modyfikacji.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.FlowController.EditRegistryKeysFromMetadata(System.IO.Stream,System.IO.Stream,System.String)">
+            <summary>
+            Edytuje klucze rejestru.
+            </summary>
+            <param name="metadataContent">Strumień metadanych.</param>
+            <param name="imageContent">Strumień obrazu.</param>
+            <param name="registryPath">Ścieżka do pliku rejestru wewnątrz obrazu.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.FlowController.EditRegistryKeysFromMetadata(System.String,System.String,System.String)">
+            <summary>
+            Edytuje klucze rejestru.
+            </summary>
+            <param name="metadataPath">Ścieżka do pliku metadanych.</param>
+            <param name="imagePath">Ścieżka do pliku obrazu.</param>
+            <param name="registryPath">Ścieżka do pliku rejestru wewnątrz obrazu.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.FlowController.EditRegistryKeysFromMetadata(System.String,System.String)">
+            <summary>
+            Edytuje klucze rejestru (\Windows\System32\config\SYSTEM).
+            </summary>
+            <param name="metadataPath">Ściezka do pliku metadanych.</param>
+            <param name="imagePath">Ścieżka do pliku obrazu.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.FlowController.EditRegistryKeysFromMetadata(System.String)">
+            <summary>
+            Edytuje klucze rejestru (\Windows\System32\config\SYSTEM).
+            </summary>
+            <param name="metadataPath">Ściezka do pliku metadanych.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.LogicalDisk">
+            <summary>
+            Klasa LogicalDisk używana do deserializacji metadanych.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.DriveLetter">
+            <summary>
+            Litera partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.Label">
+            <summary>
+            Etykieta partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.Offset">
+            <summary>
+            Offset partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.Size">
+            <summary>
+            Wielkość partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.TotalSpace">
+            <summary>
+            Wielkość partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.UsedSpace">
+            <summary>
+            Użyte miejsce na partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.Filesystem">
+            <summary>
+            Typ systemu plików. np.: NTFS
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.PartitionType">
+            <summary>
+            Typ partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.ParentDriveId">
+            <summary>
+            Identyfikator poprzedniej partycji na dysku
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.IsFakeBackuped">
+            <summary>
+            Czy partycja była wykluczona z backupu
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.BootIndicator">
+            <summary>
+            Czy to partycja bootowalna
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.LogicalDisk.HasOperatingSystem">
+            <summary>
+            Czy partycja zawiera system operacyjny
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.HardDrive">
+            <summary>
+            Klasa HardDrive używana do deserializacji metadanych.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.Name">
+            <summary>
+            Nazwa dysku twardego
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.DeviceName">
+            <summary>
+            Nazwa urządzenia
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.SectorSize">
+            <summary>
+            Rozmiar sektora na dysku
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.Size">
+            <summary>
+            Rozmiar dysku
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.LogicalDisks">
+            <summary>
+            Kolekcja partycji
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.PartitionStyle">
+            <summary>
+            Styl dysku (MBR, GPT)
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.HardDrive.Id">
+            <summary>
+            Identyfikator dysku
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.MachineData">
+            <summary>
+            Klasa MachineData używana do deserializacji metadanych.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.Type">
+            <summary>
+            Typ
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.HardDrive">
+            <summary>
+            Obiekt opisujący dysk twardy
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.P2VRegistryEntries">
+            <summary>
+            Lista kluczy rejestru wyciągnięta z metadanych pozwalających na uruchomienie maszyny w trybie BMR.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.IsUEFIFirmwareDetected">
+            <summary>
+            Czy maszyna działała na UEFI
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.OSVersion">
+            <summary>
+            Wersja systemu operacyjnego
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.MachineData.SystemPartitionIndex">
+            <summary>
+            Identyfikator partycji z systemem operacyjnym na dysku
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.P2VRegistryEntries">
+            <summary>
+            Klasa P2VRegistryEntries używana do deserializacji metadanych.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.P2VRegistryEntries.Key">
+            <summary>
+            Klucz rejestru
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.P2VRegistryEntries.Value">
+            <summary>
+            Nazwa wartości klucza rejestru
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.RegKeyNamesConverter">
+            <summary>
+            Reprezentuje konwerter kluczy rejsetru.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegKeyNamesConverter.isConversionNeeded(System.String)">
+            <summary>
+            Sprawdza czy konwersja nazwy klucza jest konieczna.
+            </summary>
+            <param name="splittedRegKeyName">Nazwa(ścieżka) klucza rejestru.</param>
+            <returns></returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegKeyNamesConverter.Execute(System.Collections.Generic.IEnumerable{XoperoUtilsLib.Registry.P2VRegistryEntries})">
+            <summary>
+            Zwraca listę kluczy rejestru na podstawie wcześniej stosowanego typu danych.
+            </summary>
+            <returns>Zwraca listę kluczy rejestru w nowym formacie</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.MetadataExplorer">
+            <summary>
+            Reprezentuje deserializator metadanych.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.MetadataExplorer.ComputerData">
+            <summary>
+            Dane opisujące obraz dysku.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.MetadataExplorer.RegistryKeys">
+            <summary>
+            Klucze rejestru do edycji.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.MetadataExplorer.SystemPartitionOffset">
+            <summary>
+            Przesunięcie partycji systemowej.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.MetadataExplorer.SystemPartitionLength">
+            <summary>
+            Rozmiar partycji systemowej.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.MetadataExplorer.#ctor(System.IO.Stream)">
+            <summary>
+            Tworzy nowa instancje klasy.
+            </summary>
+            <param name="content">Strumień z metadanymi opisu dysku.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.EEditRegistryResult">
+            <summary>
+            Reprezentuje rezultat wykonania edycji klucza rejestru.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.EEditRegistryResult.Error">
+            <summary>
+            Nieznany błąd.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.EEditRegistryResult.NotFound">
+            <summary>
+            Klucz nie znaleziony.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.EEditRegistryResult.FoundAndNotUpdated">
+            <summary>
+            Klucz znaleziony lecz nie edytowany.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Registry.EEditRegistryResult.FoundAndUpdated">
+            <summary>
+            Klucz znaleziony i edytowany.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.RegEditor">
+            <summary>
+            Reprezentuje edytor rejestru.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.RegEditor.RegistryContent">
+            <summary>
+            Strumień z danymi pliku rejestru.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.RegEditor.NewKeyValues">
+            <summary>
+            Klucze rejestru do zmiany wraz z wartościami.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegEditor.#ctor(System.IO.Stream,System.Collections.Generic.IEnumerable{XoperoUtilsLib.Registry.RegistryKeyValue})">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="registryContent">Strumień zawierający dane rejestru.</param>
+            <param name="newKeyValues">Klucze i ich wartości do edycji w rejestrze.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegEditor.editRegistryKey(XoperoUtilsLib.Registry.RegistryKeyValue,DiscUtils.Registry.RegistryHive)">
+            <summary>
+            Edytuje jeden istniejący wskazany klucz rejestru do podanych wartości.
+            </summary>
+            <param name="regKey">Obiekt klucza rejestru z klasy pomocniczej.</param>
+            <param name="hive">Gałąź rejestru Windows.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegEditor.regLevels(System.String)">
+            <summary>
+            Zwraca poziomy rejestru.
+            </summary>
+            <param name="regKey">Klucz rejestru.</param>
+            <returns>Poziomy rejestru.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegEditor.lastLevel(System.String,System.String)">
+            <summary>
+            Sprawdza czy klucz jest na ostatnim poziomie.
+            </summary>
+            <param name="subKeyName">Nazwa klucza.</param>
+            <param name="levelName">Nazwa poziomu.</param>
+            <returns>[true] jeśli klucz jest na ostatnim poziomie.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegEditor.EditRegistryKeys(System.Exception[]@)">
+            <summary>
+            Edytuje istniejące wskazane klucze rejestru do podanych wartości.
+            </summary>
+            <param name="exceptions">[null] lub tablica wyjątków podczas edytowania kluczy rejestru.</param>
+        </member>
+        <member name="T:XoperoUtilsLib.Registry.RegistryKeyValue">
+            <summary>
+            Reprezentuje klucz rejestru.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.RegistryKeyValue.RegKeyName">
+            <summary>
+            Nazwa klucza rejsetru.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.RegistryKeyValue.KeyValueName">
+            <summary>
+            Nazwa właściwości klucza rejestru.
+            </summary>
+        </member>
+        <member name="P:XoperoUtilsLib.Registry.RegistryKeyValue.KeyValueToSet">
+            <summary>
+            Wartość dla właściwości klucza rejestru.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.RegistryKeyValue.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Tworzy nową instancje klasy.
+            </summary>
+            <param name="regKeyName">Nazwa klucza rejestru.</param>
+            <param name="keyValueName">Nazwa właściwości klucza rejestru.</param>
+            <param name="keyValueToSet">Wartość dla właściwości klucza rejestru.</param>
+        </member>
+        <member name="M:XoperoUtilsLib.Registry.Utils.MoveNextOverride(System.Collections.Generic.IEnumerator{DiscUtils.Registry.RegistryKey})">
+            <summary>
+            Metoda moveNext z DiscUtils zwracała null, gdy nie istniał żaden subklucz. Użycie tej metody powoduje, że aplikacja działa dalej.
+            </summary>
+            <param name="subKey">Enumerator kluczy rejestru.</param>
+            <returns>Enumerator kluczy rejestru po przesunięciu do kolejnego elementu.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Utils.SizeConverter">
+            <summary>
+            Reprezentuje konwerter rozmiarów.
+            </summary>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.BitsToBytes(System.Int32)">
+            <summary>
+            Zwraca ilość bajtów z bitów.
+            </summary>
+            <param name="bitSize">Rozmiar w bitach.</param>
+            <returns>Ilość bajtów.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.BytesToBits(System.Int32)">
+            <summary>
+            Zwraca ilość bitów z bajtów.
+            </summary>
+            <param name="byteSize">Ilość bajtów.</param>
+            <returns>Ilość bitów.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.GetFileSize(System.Int64,System.Boolean)">
+            <summary>
+            Zwraca rozmiar pliku.
+            </summary>
+            <param name="size">Rozmiar pliku w bajtach.</param>
+            <param name="separate">[true] jeśli oddzielić wartości.</param>
+            <returns>Rozmiar pliku.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.GetFileSize(System.Int64)">
+            <summary>
+            Zwraca rozmiar pliku.
+            </summary>
+            <param name="size">Rozmiar pliku w bajtach.</param>
+            <returns>Rozmiar pliku.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.GetFileSizeMB(System.Int64,System.Boolean)">
+            <summary>
+            Zwraca rozmiar pliku w megabajtach.
+            </summary>
+            <param name="size">Rozmiar pliku w bajtach.</param>
+            <param name="separate">[true] jeśli oddzielić wartości.</param>
+            <returns>Rozmiar pliku w megabajtach.</returns>
+        </member>
+        <member name="M:XoperoUtilsLib.Utils.SizeConverter.GetFileSizeMB(System.Int64)">
+            <summary>
+            Zwraca rozmiar pliku w megabajtach.
+            </summary>
+            <param name="size">Rozmiar pliku w bajtach.</param>
+            <returns>Rozmiar pliku w megabajtach.</returns>
+        </member>
+        <member name="T:XoperoUtilsLib.Utils.SizeUnit">
+            <summary>
+            Reprezentuje wartości rozmiarów.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.SizeUnit.KB">
+            <summary>
+            Kilobajt.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.SizeUnit.MB">
+            <summary>
+            Megabajt.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.SizeUnit.GB">
+            <summary>
+            Gigabajt.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.SizeUnit.TB">
+            <summary>
+            Terabajt.
+            </summary>
+        </member>
+        <member name="T:XoperoUtilsLib.Utils.Value">
+            <summary>
+            Reprezentuje zdefiniowane wartości pomocnicze.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.Value.Invalid">
+            <summary>
+            Wartość: -1.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.Value.Zero">
+            <summary>
+            Wartość: 0.
+            </summary>
+        </member>
+        <member name="F:XoperoUtilsLib.Utils.Value.One">
+            <summary>
+            Wartość: 1.
+            </summary>
+        </member>
+    </members>
+</doc>
